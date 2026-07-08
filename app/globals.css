@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0510;
+}
+
+::selection {
+  background: #ec4899;
+  color: #fff;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .scene {
+    @apply relative min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden px-6;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-3xl shadow-[0_8px_60px_rgba(0,0,0,0.45)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blush-500 to-blush-600
+      px-7 py-3 font-body text-sm font-medium tracking-wide text-white
+      shadow-[0_0_30px_rgba(236,72,153,0.35)] transition-transform duration-300
+      hover:scale-[1.04] hover:shadow-[0_0_45px_rgba(236,72,153,0.55)]
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush-200
+      active:scale-95;
+  }
+
+  .heading-gradient {
+    @apply bg-gradient-to-b from-white to-blush-200 bg-clip-text text-transparent;
+  }
+
+  /* Placeholder "memory frame" for photos not yet uploaded */
+  .memory-frame {
+    @apply relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl
+      border border-dashed border-white/15 bg-gradient-to-br from-nebula-mid/40 via-nebula-deep/60 to-black/40;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
