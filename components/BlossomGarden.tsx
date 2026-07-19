@@ -15,14 +15,17 @@ type Props = {
 
 /**
  * Ilustrasi taman bunga bercahaya dengan rumput & kunang-kunang,
- * terinspirasi dari referensi gambar, digambar ulang dari nol pakai SVG.
+ * digambar ulang dari nol pakai SVG.
  */
 export default function BlossomGarden({
     className = "",
     theme = "teal",
 }: Props) {
-    const petal = theme === "teal" ? "#8fe3d8" : "#f9c9de";
-    const petalCore = theme === "teal" ? "#d9fbf5" : "#fff0f6";
+    const babyBlue = "#A7D8FF";
+    const roseQuartz = "#F7CADB";
+    const highlight = "#FFFFFF";
+    const edgeBlue = "#6BB8F8";
+
     const leafDark = theme === "teal" ? "#0d4f52" : "#5b1e45";
     const leafMid = theme === "teal" ? "#1e8a86" : "#a3315f";
     const stemColor = theme === "teal" ? "#2fa6a0" : "#c25b8c";
@@ -51,35 +54,38 @@ export default function BlossomGarden({
                 const h = 90 + seeded(i * 6.6 + 1) * 130;
                 const lean = (seeded(i * 8.8 + 2) - 0.5) * 60;
                 const color = grassColors[i % grassColors.length];
-                // skip a gap in the middle where the bush sits
-                return { x, h, lean, color, hide: x > 380 && x < 700 };
+                return { x, h, lean, color, hide: x > 160 && x < 950 };
             }),
         [grassColors],
     );
 
-    const bush = useMemo(
-        () =>
-            Array.from({ length: 16 }, (_, i) => ({
-                cx: 380 + seeded(i * 3.1) * 320,
-                cy: 780 + seeded(i * 4.4 + 1) * 130,
-                r: 55 + seeded(i * 5.5 + 2) * 55,
-                opacity: 0.55 + seeded(i * 6.6 + 3) * 0.4,
-            })),
-        [],
-    );
-
     const flowers = [
-        { x: 380, topY: 380, baseY: 850, tilt: -6, scale: 0.82, delay: 0.3 },
-        { x: 540, topY: 210, baseY: 860, tilt: 0, scale: 1, delay: 0 },
-        { x: 700, topY: 340, baseY: 850, tilt: 7, scale: 0.88, delay: 0.55 },
+        { x: 330, topY: 410, baseY: 880, tilt: -6, scale: 1.15, delay: 0.3 },
+        { x: 540, topY: 235, baseY: 840, tilt: 2, scale: 1.35, delay: 0 },
+        { x: 750, topY: 370, baseY: 880, tilt: 7, scale: 1.2, delay: 0.55 },
     ];
+
+    const mound = [
+        { cx: 300, cy: 900, r: 130, tone: "dark" },
+        { cx: 430, cy: 860, r: 150, tone: "mid" },
+        { cx: 560, cy: 880, r: 160, tone: "dark" },
+        { cx: 690, cy: 855, r: 150, tone: "mid" },
+        { cx: 810, cy: 900, r: 130, tone: "dark" },
+        { cx: 380, cy: 800, r: 110, tone: "mid" },
+        { cx: 540, cy: 770, r: 120, tone: "mid" },
+        { cx: 700, cy: 800, r: 110, tone: "mid" },
+        { cx: 460, cy: 750, r: 90, tone: "light" },
+        { cx: 620, cy: 745, r: 90, tone: "light" },
+    ] as const;
 
     return (
         <div className={`relative w-full ${className}`}>
             <svg
                 viewBox="0 0 1080 980"
-                className="h-full w-full"
-                preserveAspectRatio="xMidYMax slice"
+                width="100%"
+                height="100%"
+                className="absolute inset-0"
+                preserveAspectRatio="xMidYMid slice"
             >
                 <defs>
                     <radialGradient id="bg-glow" cx="55%" cy="30%" r="70%">
@@ -89,18 +95,74 @@ export default function BlossomGarden({
                         />
                         <stop offset="100%" stopColor="#050308" />
                     </radialGradient>
-                    <linearGradient id="petal-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={petalCore} />
-                        <stop offset="100%" stopColor={petal} />
-                    </linearGradient>
-                    <linearGradient id="stem-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={stemColor} />
+
+                    <radialGradient id="petal-glow" cx="48%" cy="42%" r="80%">
+                        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                        <stop
+                            offset="30%"
+                            stopColor="#FFD9EC"
+                            stopOpacity="0.7"
+                        />
+                        <stop
+                            offset="65%"
+                            stopColor="#BFE8FF"
+                            stopOpacity="0.45"
+                        />
+                        <stop
+                            offset="100%"
+                            stopColor="#8FD3FF"
+                            stopOpacity="0"
+                        />
+                    </radialGradient>
+
+                    <radialGradient id="petal-grad" cx="22%" cy="20%" r="95%">
+                        <stop offset="0%" stopColor="#FFFFFF" />
+                        <stop offset="10%" stopColor="#FFFFFF" />
+                        <stop offset="28%" stopColor="#FFE8F3" />
+                        <stop offset="50%" stopColor="#F7CADB" />
+                        <stop offset="68%" stopColor="#CFEAFF" />
+                        <stop offset="88%" stopColor="#A7D8FF" />
+                        <stop offset="100%" stopColor="#6BB8F8" />
+                    </radialGradient>
+
+                    <linearGradient id="stem-grad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stopColor={leafDark} />
+                        <stop offset="45%" stopColor={stemColor} />
+                        <stop offset="60%" stopColor="#bdf3ec" />
                         <stop offset="100%" stopColor={leafDark} />
                     </linearGradient>
-                    <radialGradient id="core-grad" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#fff7cc" />
-                        <stop offset="100%" stopColor="#f4c542" />
+
+                    <linearGradient id="leaf-grad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#bdf3ec" />
+                        <stop offset="45%" stopColor={leafMid} />
+                        <stop offset="100%" stopColor={leafDark} />
+                    </linearGradient>
+
+                    <radialGradient id="mound-dark" cx="35%" cy="30%" r="75%">
+                        <stop offset="0%" stopColor={leafMid} />
+                        <stop offset="100%" stopColor={leafDark} />
                     </radialGradient>
+                    <radialGradient id="mound-mid" cx="32%" cy="28%" r="75%">
+                        <stop
+                            offset="0%"
+                            stopColor="#a8f3ea"
+                            stopOpacity="0.9"
+                        />
+                        <stop offset="40%" stopColor={leafMid} />
+                        <stop offset="100%" stopColor={leafDark} />
+                    </radialGradient>
+                    <radialGradient id="mound-light" cx="30%" cy="25%" r="75%">
+                        <stop offset="0%" stopColor="#d9fbf5" />
+                        <stop offset="100%" stopColor={leafMid} />
+                    </radialGradient>
+
+                    <radialGradient id="core-grad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stopColor="#FFFDF9" />
+                        <stop offset="35%" stopColor="#FFF4C5" />
+                        <stop offset="70%" stopColor="#FFE38E" />
+                        <stop offset="100%" stopColor="#FFC857" />
+                    </radialGradient>
+
                     <filter
                         id="soft-glow"
                         x="-80%"
@@ -108,13 +170,44 @@ export default function BlossomGarden({
                         width="260%"
                         height="260%"
                     >
-                        <feGaussianBlur stdDeviation="6" />
+                        <feGaussianBlur stdDeviation="8" />
+                    </filter>
+
+                    <filter
+                        id="drop-shadow"
+                        x="-60%"
+                        y="-60%"
+                        width="220%"
+                        height="220%"
+                    >
+                        <feDropShadow
+                            dx="0"
+                            dy="10"
+                            stdDeviation="8"
+                            floodColor="#000000"
+                            floodOpacity="0.4"
+                        />
+                    </filter>
+
+                    <filter
+                        id="drop-shadow-soft"
+                        x="-60%"
+                        y="-60%"
+                        width="220%"
+                        height="220%"
+                    >
+                        <feDropShadow
+                            dx="2"
+                            dy="5"
+                            stdDeviation="4"
+                            floodColor="#000000"
+                            floodOpacity="0.35"
+                        />
                     </filter>
                 </defs>
 
                 <rect width="1080" height="980" fill="url(#bg-glow)" />
 
-                {/* kunang-kunang & kilau */}
                 {fireflies.map((f, i) => (
                     <circle
                         key={i}
@@ -132,44 +225,23 @@ export default function BlossomGarden({
                     />
                 ))}
 
-                {/* semak daun di dasar */}
-                <g opacity="0.95">
-                    {bush.map((b, i) => (
-                        <circle
-                            key={i}
-                            cx={b.cx}
-                            cy={b.cy}
-                            r={b.r}
-                            fill={leafMid}
-                            opacity={b.opacity}
-                        />
-                    ))}
-                    {bush.slice(0, 8).map((b, i) => (
-                        <circle
-                            key={`d-${i}`}
-                            cx={b.cx - 10}
-                            cy={b.cy + 10}
-                            r={b.r * 0.7}
-                            fill={leafDark}
-                            opacity={0.5}
-                        />
-                    ))}
-                </g>
-
-                {/* rumput */}
                 {grassBlades.map(
                     (g, i) =>
                         !g.hide && (
                             <path
                                 key={i}
-                                d={`M${g.x} 980 Q${g.x + g.lean * 0.6} ${980 - g.h * 0.6} ${g.x + g.lean} ${980 - g.h}`}
+                                d={`M${g.x} 980 Q${g.x + g.lean * 0.6} ${
+                                    980 - g.h * 0.6
+                                } ${g.x + g.lean} ${980 - g.h}`}
                                 stroke={g.color}
                                 strokeWidth={5}
                                 strokeLinecap="round"
                                 fill="none"
                                 opacity={0.9}
                                 style={{
-                                    animation: `bg-grass-sway ${2.6 + seeded(i * 2.2) * 1.8}s ease-in-out ${
+                                    animation: `bg-grass-sway ${
+                                        2.6 + seeded(i * 2.2) * 1.8
+                                    }s ease-in-out ${
                                         seeded(i * 3.7 + 9) * 2
                                     }s infinite`,
                                     transformOrigin: `${g.x}px 980px`,
@@ -178,7 +250,35 @@ export default function BlossomGarden({
                         ),
                 )}
 
-                {/* batang + daun + bunga */}
+                <g filter="url(#drop-shadow)">
+                    {mound
+                        .filter((m) => m.tone === "dark")
+                        .map((m, i) => (
+                            <ellipse
+                                key={`dark-${i}`}
+                                cx={m.cx}
+                                cy={m.cy}
+                                rx={m.r * 1.16}
+                                ry={m.r * 0.82}
+                                fill="url(#mound-dark)"
+                                opacity={0.95}
+                            />
+                        ))}
+                    {mound
+                        .filter((m) => m.tone === "mid")
+                        .map((m, i) => (
+                            <ellipse
+                                key={`mid-${i}`}
+                                cx={m.cx}
+                                cy={m.cy}
+                                rx={m.r * 1.18}
+                                ry={m.r * 0.84}
+                                fill="url(#mound-mid)"
+                                opacity={0.95}
+                            />
+                        ))}
+                </g>
+
                 {flowers.map((fl, i) => (
                     <g
                         key={i}
@@ -188,15 +288,16 @@ export default function BlossomGarden({
                         }}
                     >
                         <path
-                            d={`M${fl.x} ${fl.baseY} Q${fl.x + fl.tilt * 3} ${(fl.baseY + fl.topY) / 2} ${
-                                fl.x + fl.tilt * 6
-                            } ${fl.topY + 26}`}
+                            d={`M${fl.x} ${fl.baseY} Q${fl.x + fl.tilt * 4.5} ${
+                                (fl.baseY + fl.topY) / 2
+                            } ${fl.x + fl.tilt * 8} ${fl.topY + 26}`}
                             stroke="url(#stem-grad)"
-                            strokeWidth={9}
+                            strokeWidth={10}
                             strokeLinecap="round"
                             fill="none"
+                            filter="url(#drop-shadow-soft)"
                         />
-                        {/* daun sepanjang batang, selang-seling kiri kanan */}
+
                         {[0.3, 0.55, 0.78].map((t, li) => {
                             const py = fl.baseY - (fl.baseY - fl.topY) * t;
                             const px =
@@ -204,14 +305,18 @@ export default function BlossomGarden({
                                 fl.tilt * (t * 6) +
                                 (li % 2 === 0 ? -34 : 34);
                             const rot = li % 2 === 0 ? -35 : 35;
+
                             return (
                                 <g
                                     key={li}
                                     transform={`rotate(${rot} ${px} ${py})`}
+                                    filter="url(#drop-shadow-soft)"
                                 >
                                     <g
                                         style={{
-                                            animation: `bg-leaf-flutter 3.4s ease-in-out ${li * 0.4}s infinite`,
+                                            animation: `bg-leaf-flutter 3.4s ease-in-out ${
+                                                li * 0.4
+                                            }s infinite`,
                                             transformOrigin: `${px}px ${py}px`,
                                         }}
                                     >
@@ -220,17 +325,26 @@ export default function BlossomGarden({
                                             cy={py}
                                             rx={26}
                                             ry={13}
-                                            fill={leafMid}
-                                            opacity={0.9}
+                                            fill="url(#leaf-grad)"
+                                            opacity={0.95}
+                                        />
+                                        <path
+                                            d={`M${px - 18} ${py} Q${px} ${
+                                                py - 2
+                                            } ${px + 18} ${py}`}
+                                            stroke="#D9FFF7"
+                                            strokeWidth={1}
+                                            opacity={0.45}
+                                            fill="none"
                                         />
                                     </g>
                                 </g>
                             );
                         })}
 
-                        {/* kepala bunga: 5 kelopak */}
                         <g
-                            transform={`translate(${fl.x + fl.tilt * 6} ${fl.topY}) scale(${fl.scale})`}
+                            transform={`translate(${fl.x + fl.tilt * 8} ${fl.topY}) scale(${fl.scale})`}
+                            filter="url(#drop-shadow)"
                         >
                             <g
                                 style={{
@@ -239,54 +353,101 @@ export default function BlossomGarden({
                                     transformOrigin: "center bottom",
                                 }}
                             >
-                                {/* halo blur di belakang, terpisah dari kelopak tajam supaya bentuknya tetap jelas */}
-                                <g filter="url(#soft-glow)" opacity="0.5">
+                                <g filter="url(#soft-glow)" opacity="0.65">
                                     {[0, 1, 2, 3, 4].map((p) => (
                                         <ellipse
-                                            key={p}
+                                            key={`glow-${p}`}
                                             cx="0"
-                                            cy="-34"
-                                            rx="22"
-                                            ry="30"
-                                            fill={petal}
+                                            cy="-42"
+                                            rx="42"
+                                            ry="56"
+                                            fill="url(#petal-glow)"
                                             transform={`rotate(${p * 72})`}
                                         />
                                     ))}
                                 </g>
 
-                                {/* kelopak tajam */}
                                 {[0, 1, 2, 3, 4].map((p) => (
-                                    <ellipse
-                                        key={p}
-                                        cx="0"
-                                        cy="-34"
-                                        rx="22"
-                                        ry="30"
-                                        fill="url(#petal-grad)"
-                                        stroke={petal}
-                                        strokeWidth="0.5"
-                                        transform={`rotate(${p * 72})`}
-                                    />
+                                    <g key={p} transform={`rotate(${p * 72})`}>
+                                        <ellipse
+                                            cx="0"
+                                            cy="-42"
+                                            rx="34"
+                                            ry="48"
+                                            fill="url(#petal-grad)"
+                                            stroke="#9FD8FF"
+                                            strokeWidth="0.7"
+                                        />
+                                        <ellipse
+                                            cx="-10"
+                                            cy="-58"
+                                            rx="10"
+                                            ry="16"
+                                            fill="#FFFFFF"
+                                            opacity="0.75"
+                                        />
+                                        <ellipse
+                                            cx="8"
+                                            cy="-26"
+                                            rx="18"
+                                            ry="28"
+                                            fill="#DAB6E8"
+                                            opacity="0.16"
+                                        />
+                                        <ellipse
+                                            cx="-5"
+                                            cy="-46"
+                                            rx="18"
+                                            ry="26"
+                                            fill="#FFFFFF"
+                                            opacity="0.18"
+                                        />
+                                    </g>
                                 ))}
+
                                 <ellipse
                                     cx="0"
                                     cy="0"
-                                    rx="20"
-                                    ry="9"
-                                    fill="#ffffff"
-                                    opacity="0.95"
+                                    rx="24"
+                                    ry="11"
+                                    fill="#FFFFFF"
+                                    opacity="0.98"
                                 />
                                 <ellipse
                                     cx="0"
                                     cy="0"
-                                    rx="13"
-                                    ry="5.5"
+                                    rx="16"
+                                    ry="7"
                                     fill="url(#core-grad)"
+                                />
+                                <ellipse
+                                    cx="-4"
+                                    cy="-2"
+                                    rx="6"
+                                    ry="3"
+                                    fill="#FFFDF5"
+                                    opacity="0.95"
                                 />
                             </g>
                         </g>
                     </g>
                 ))}
+
+                <g filter="url(#drop-shadow)">
+                    {mound
+                        .filter((m) => m.tone === "light")
+                        .map((m, i) => (
+                            <ellipse
+                                key={`light-${i}`}
+                                cx={m.cx}
+                                cy={m.cy}
+                                rx={m.r * 1.16}
+                                ry={m.r * 0.82}
+                                fill="url(#mound-light)"
+                                opacity={0.6}
+                            />
+                        ))}
+                </g>
 
                 <style>{`
           @keyframes bg-twinkle {

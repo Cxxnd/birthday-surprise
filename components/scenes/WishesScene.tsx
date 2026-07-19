@@ -1,16 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import BlossomGarden from "@/components/BlossomGarden";
+import NebulaBackground from "@/components/NebulaBackground";
 import { content } from "@/lib/content";
 
 export default function WishesScene({ onNext }: { onNext: () => void }) {
     return (
         <div className="scene !justify-between overflow-hidden pt-24 pb-0">
-            {/* ilustrasi taman bunga bercahaya sebagai latar bawah */}
-            <div className="pointer-events-none absolute inset-0 -z-10">
-                <BlossomGarden theme="teal" className="h-full" />
-            </div>
+            <NebulaBackground starCount={50} />
 
             <div className="flex flex-col items-center">
                 <motion.h2
