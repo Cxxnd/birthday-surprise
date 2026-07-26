@@ -34,7 +34,7 @@ export default function FinaleScene() {
             <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
                 <BlossomGarden theme="teal" className="w-full h-full" />
             </div>
-
+            {/* 
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 {confetti.map((c, i) => (
                     <motion.span
@@ -60,7 +60,7 @@ export default function FinaleScene() {
                         }}
                     />
                 ))}
-            </div>
+            </div> */}
 
             <div className="pointer-events-none absolute bottom-0 left-2 opacity-80 sm:left-8">
                 <BlossomFlower size={65} delay={0.6} />
@@ -68,7 +68,7 @@ export default function FinaleScene() {
             <div className="pointer-events-none absolute bottom-0 right-2 opacity-80 sm:right-8">
                 <BlossomFlower size={80} delay={0.9} />
             </div>
-
+            {/* 
             <motion.h2
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -134,7 +134,7 @@ export default function FinaleScene() {
                 className="mt-4 text-center text-sm text-white/60"
             >
                 {content.finale.footer}
-            </motion.p>
+            </motion.p> */}
         </div>
     );
 }
