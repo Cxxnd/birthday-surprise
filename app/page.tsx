@@ -29,15 +29,15 @@ export default function Home() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.5 }}
                 >
-                    {step === 0 && <EnvelopeScene onOpened={next} />}
+                    {/* {step === 0 && <EnvelopeScene onOpened={next} />}
                     {step === 1 && <HeroScene onNext={next} />}
-                    {step === 2 && <LetterScene onNext={next} />}
+                    {step === 2 && <LetterScene onNext={next} />} */}
                     {/* {step === 3 && <TimelineScene onNext={next} />}
           {step === 4 && <GalleryScene onNext={next} />} */}
-                    {step === 3 && <MusicScene onNext={next} />}
+                    {/* {step === 3 && <MusicScene onNext={next} />}
                     {step === 4 && <WishesScene onNext={next} />}
-                    {step === 5 && <GiftScene onNext={next} />}
-                    {step === 6 && <FinaleScene />}
+                    {step === 5 && <GiftScene onNext={next} />} */}
+                    {step === 0 && <FinaleScene />}
                 </motion.div>
             </AnimatePresence>
 
